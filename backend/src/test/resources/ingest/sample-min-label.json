@@ -1,0 +1,34 @@
+{
+  "raw_data_info": {
+    "raw_data_name": "test-raw-id",
+    "date": "2024-01-01",
+    "publisher": "테스트",
+    "publication_year": "2024",
+    "school": "초등학교",
+    "grade": "5학년",
+    "semester": "1학기",
+    "subject": "수학",
+    "revision_year": "2022"
+  },
+  "source_data_info": {
+    "source_data_name": "TEST_SOURCE_MIN",
+    "2009_achievement_standard": [" "],
+    "2015_achievement_standard": ["[5수01-01] 분수의 의미를 이해한다."],
+    "2022_achievement_standard": ["[5수01-01] 분수로 나타낼 수 있다."],
+    "level_of_difficulty": "중",
+    "types_of_problems": "객관식"
+  },
+  "learning_data_info": [
+    {
+      "class_num": 1,
+      "class_name": "문항(텍스트)",
+      "class_info_list": [
+        {
+          "Type": "Bounding_Box",
+          "Type_value": [[0, 0, 1, 1]],
+          "text_description": "2와 3의 합을 구하시오."
+        }
+      ]
+    }
+  ]
+}

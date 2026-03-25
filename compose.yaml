@@ -1,0 +1,38 @@
+# PostgreSQL + pgvector (WSL / Linux 로컬 개발용)
+#
+# [WSL에서만 실행 권장]
+# - Windows 경로(/mnt/c/...)보다 WSL 홈 등 Linux 파일시스템(~/projects/...)에 클론하면
+#   볼륨·bind mount I/O와 줄바꿈(CRLF) 이슈를 줄일 수 있음.
+# - WSL 배포판 터미널에서 이 디렉터리로 이동한 뒤 아래 명령 실행.
+# - Docker: Docker Desktop의 WSL 통합 사용 또는 WSL 내부 Docker Engine(docker.io 등) 설치.
+#
+# 기동: docker compose up -d
+# 중지: docker compose down  (데이터 유지: mathmate_pgdata 볼륨)
+# 검증: docker exec mathmate-postgres psql -U rag -d mathmate -c "SELECT extname FROM pg_extension WHERE extname = 'vector';"
+#
+# Windows 호스트의 IDE/Spring에서 접속 시: localhost:${POSTGRES_PORT:-5432} (WSL2 포트 포워딩 사용)
+
+name: mathmate
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: mathmate-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-rag}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ragpass}
+      POSTGRES_DB: ${POSTGRES_DB:-mathmate}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/init-db.sql:/docker-entrypoint-initdb.d/01-pgvector.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

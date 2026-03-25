@@ -1,0 +1,9 @@
+# CI/로컬에서 Postgres 없이 컨텍스트 로드만 검증
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+  ai:
+    openai:
+      api-key: sk-test-placeholder-not-called
